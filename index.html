@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YieldCalc</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <div class="header-content">
+      <h1>YieldCalc</h1>
+      <div class="footer">Project your HYSA growth with daily compounding and custom deposit plans.</div>
+    </div>
+    <div class="info-icon" id="infoIcon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+      </svg>
+    </div>
+  </header>
+
+  <div class="app">
+    <section class="card" id="cfg">
+      <div class="hd"><strong>Inputs</strong></div>
+      <div class="bd">
+        <div class="field">
+          <label for="startDate">Start date</label>
+          <input type="date" id="startDate" />
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="months">Horizon (months)</label>
+            <input type="number" id="months" min="1" value="12" />
+          </div>
+          <div class="field">
+            <label for="startBal">Starting balance ($)</label>
+            <input type="number" id="startBal" min="0" step="0.01" value="5000" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="recAmt">Recurring deposit ($)</label>
+            <input type="number" id="recAmt" min="0" step="0.01" value="250" />
+          </div>
+          <div class="field">
+            <label for="freq">Frequency</label>
+            <select id="freq">
+              <option value="monthly">Monthly (on day)</option>
+              <option value="twicemonth">Twice monthly (1st & 15th)</option>
+              <option value="biweekly">Biweekly (every 14 days)</option>
+              <option value="weekly">Weekly</option>
+              <option value="none">No recurring deposits</option>
+            </select>
+          </div>
+        </div>
+        <div id="freqOpts" class="row">
+          <div class="field" data-opt="monthly">
+            <label for="monthDay">Day of month (1–28)</label>
+            <input type="number" id="monthDay" min="1" max="28" value="1" />
+          </div>
+          <div class="field" data-opt="biweekly">
+            <label for="firstPay">First paycheck date</label>
+            <input type="date" id="firstPay" />
+          </div>
+        </div>
+        <div class="field">
+          <label>APY schedule</label>
+          <div class="schedule" id="sched"></div>
+          <div class="flex apy-flex">
+            <button class="btn" id="addRow">Add rate period</button>
+            <span class="hint">Each row = APY % for N months (in order). Remaining months use last APY.</span>
+          </div>
+        </div>
+        <div class="flex">
+          <button class="btn primary" id="run">Calculate</button>
+          <button class="btn" id="csv">Download CSV</button>
+          <span class="pill"><span>Compounding</span> <strong>Daily (365)</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="hd"><strong>Results</strong><span class="hint" id="runtime"></span></div>
+      <div class="bd">
+        <div class="row">
+          <div class="stat">
+            <div class="k">Final balance</div>
+            <div class="v" id="finalBal">$0.00</div>
+          </div>
+          <div class="stat">
+            <div class="k">Total interest</div>
+            <div class="v" id="interest">$0.00</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="stat">
+            <div class="k">Total contributions</div>
+            <div class="v" id="contribs">$0.00</div>
+          </div>
+          <div class="stat">
+            <div class="k">Effective APY (year 1)</div>
+            <div class="v" id="effApy">0.00%</div>
+          </div>
+        </div>
+        <div class="field"><span class="hint" id="notes"></span></div>
+        <div class="tablewrap">
+          <table id="tbl">
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th>End Balance</th>
+                <th>Contrib</th>
+                <th>Interest</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+
+  <div id="guideModal" class="modal">
+    <div class="modal-content">
+      <span class="close-button" id="closeButton">&times;</span>
+      <h2>Welcome to YieldCalc!</h2>
+      <p>This tool simulates the growth of your savings in a High-Yield Savings Account (HYSA) with daily compounding.
+      </p>
+      <p><strong>How to use it:</strong></p>
+      <ul>
+        <li><strong>Inputs:</strong> Fill in your starting balance, recurring deposits, and the time horizon for your
+          savings.</li>
+        <li><strong>APY Schedule:</strong> You can add multiple APY periods to simulate how your returns might change
+          over time. For example, if you expect the APY to be 5% for the first 6 months and 4.5% for the next 6, you can
+          set that up.</li>
+        <li><strong>Calculate:</strong> Once you've entered your information, click the "Calculate" button to see a
+          projection of your savings.</li>
+        <li><strong>Results:</strong> The results section will show your final balance, total interest earned, and a
+          month-by-month breakdown of your savings growth.</li>
+      </ul>
+    </div>
+  </div>
+</body>
+
+</html>
